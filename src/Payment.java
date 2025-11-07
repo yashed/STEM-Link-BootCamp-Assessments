@@ -1,20 +1,23 @@
-public class Payment {
+public abstract class Payment implements Payable {
     public Double amount;
     public String currency;
     public String status;
+    public String referenceId;
 
-    public Payment(Double amount, String currency , String status){
+    public Payment(Double amount, String currency , String status , String referenceId){
         this.amount = amount ;
         this.currency = currency;
         this.status = status;
+        this.referenceId = referenceId;
 
     }
-    public void processPayment(){
-        System.out.println("Processing generic payment...");
-    }
-    public String generateReceipt(){
+    public abstract void processPayment();
+    public void generateReceipt(){
         System.out.println("Receipt for amount X currency Y");
-        return "Receipt for amount X currency Y";
+    }
+    public String getReference(){
+        System.out.println("Getting Reference");
+        return referenceId;
     }
     public void markAsComplete(){
         //change the status to COMPLETED
